@@ -1,0 +1,129 @@
+
+/* ESTILOS GENERALES */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #252525;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ACCESIBILIDAD: SALTO AL CONTENIDO */
+.salto-contenido {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background: #ffffff;
+    color: #111111;
+    padding: 12px;
+    z-index: 2000;
+}
+
+.salto-contenido:focus {
+    top: 10px;
+}
+
+/* PORTADA */
+.portada {
+    background: linear-gradient(135deg, #e9d5ff, #d1fae5);
+    padding: 100px 20px;
+    color: #252525;
+}
+
+.portada h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.portada p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+/* BOTONES */
+.btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-weight: bold;
+}
+
+/* TARJETAS */
+.card {
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* SECCIÓN FINAL */
+.seccion-final {
+    background-color: #e9f5ee;
+    color: #252525;
+}
+
+/* ACCESIBILIDAD: FOCO DEL TECLADO */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 4px;
+}
+
+/* MODO OSCURO */
+body.modo-oscuro {
+    background-color: #181818;
+    color: #ffffff;
+}
+
+body.modo-oscuro .card {
+    background-color: #292929;
+    color: #ffffff;
+    border-color: #666666;
+}
+
+body.modo-oscuro .seccion-final {
+    background-color: #292929;
+    color: #ffffff;
+}
+
+body.modo-oscuro .portada {
+    background: #303044;
+    color: #ffffff;
+}
+
+/* MOVIMIENTO REDUCIDO */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 576px) {
+    .portada {
+        padding: 65px 15px;
+    }
+
+    .card-body {
+        padding: 18px;
+    }
+}
